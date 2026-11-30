@@ -1,13 +1,15 @@
 # Ejecuta todas las suites en una copia aislada y resume el estado de cada una.
-# Uso: powershell -ExecutionPolicy Bypass -File tests\run-all.ps1 [-ProjectDir <copia>]
+# Uso: powershell -ExecutionPolicy Bypass -File tests\run-all.ps1 [-ProjectDir <copia>] [-SdkDir <renpy-sdk>]
 #
 # Fases:
 #   A) arranque musical: exige un savedir virgen y dos procesos encadenados.
 #   B) cadena de suites; quest deja el documento que hereda quest_restore.
 #   C) ocean_theme aislado.
 param(
-    [string]$ProjectDir = (Join-Path (Split-Path $PSCommandPath) 'runtime-project\fase1')
+    [string]$ProjectDir = (Join-Path (Split-Path $PSCommandPath) 'runtime-project\fase1'),
+    [string]$SdkDir = $env:RENPY_SDK
 )
+if ($SdkDir) { $env:RENPY_SDK = $SdkDir }
 
 $runner = Join-Path (Split-Path $PSCommandPath) 'run-one.ps1'
 $saves = Join-Path $ProjectDir 'tests\runtime-saves'
@@ -43,6 +45,7 @@ $chain = @(
     @{ t = 'illustrated_themes'; s = 70 },
     @{ t = 'options_guide'; s = 70 },
     @{ t = 'reminders'; s = 70 },
+    @{ t = 'recurrence_edit'; s = 80 },
     @{ t = 'rename_task'; s = 60 },
     @{ t = 'startup'; s = 60 }
 )

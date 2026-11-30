@@ -1,11 +1,20 @@
 # Ejecuta un testcase de Ren'Py con timeout duro y captura la salida en out.log.
-# Uso: powershell -ExecutionPolicy Bypass -File tests\run-one.ps1 "quest::data_integrity" [-ProjectDir <copia aislada>]
+# Uso: powershell -ExecutionPolicy Bypass -File tests\run-one.ps1 "quest::data_integrity" [-ProjectDir <copia aislada>] [-SdkDir <renpy-sdk>]
+# El SDK se toma de -SdkDir o de la variable de entorno RENPY_SDK.
 param(
     [Parameter(Mandatory=$true)][string]$TestCase,
     [string]$ProjectDir = (Split-Path $PSCommandPath),
-    [int]$TimeoutSec = 180
+    [int]$TimeoutSec = 180,
+    [string]$SdkDir = $env:RENPY_SDK
 )
-$sdkParent = (Resolve-Path (Join-Path $ProjectDir '..\..\..\..\..\')).Path
+$sdkParent = $SdkDir
+if (-not $sdkParent) {
+    $sdkParent = (Resolve-Path (Join-Path $ProjectDir '..\..\..\..\..\')).Path
+}
+if (-not (Test-Path (Join-Path $sdkParent 'renpy.py'))) {
+    Write-Host "No encuentro el SDK de Ren'Py en $sdkParent. Define RENPY_SDK o pasa -SdkDir."
+    exit 1
+}
 $python = Join-Path $sdkParent 'lib\py3-windows-x86_64\python.exe'
 $renpy = Join-Path $sdkParent 'renpy.py'
 $q = [char]34
