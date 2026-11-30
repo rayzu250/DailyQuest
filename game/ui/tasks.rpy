@@ -1,6 +1,7 @@
 init python:
     import unicodedata
 
+# snippet:dq_tasks_visible:start
     def quest_sort_key(text):
         # Orden ascendente sin distinguir acentos ni mayúsculas.
         normalized = unicodedata.normalize("NFKD", text or "")
@@ -22,6 +23,7 @@ init python:
         # Orden A→Z; las tareas completadas quedan al final. Los pasos de
         # cada tarea nunca se reordenan: se muestran tal como se escribieron.
         return sorted(result, key=lambda i: (store.tasks[i].get("done", False), quest_sort_key(store.tasks[i].get("title", ""))))
+# snippet:dq_tasks_visible:end
 
 screen view_tasks_screen():
     modal True
@@ -142,6 +144,8 @@ screen task_detail_screen(i):
                     action [Function(add_subtask, i, new_subtask), SetVariable("new_subtask", "")]
                 if task.get("recurrence"):
                     text recurrence_description(task) style "todo_text" size 32
+                textbutton ("Cambiar repetición" if task.get("recurrence") else "Repetir esta tarea") style "todo_button_small" text_style "todo_button_small_text" action Function(open_edit_recurrence, i)
+                if task.get("recurrence"):
                     textbutton "Quitar repetición" style "todo_button_small" text_style "todo_button_small_text" action Confirm("¿Dejar de repetir esta tarea?", Function(clear_recurrence, i))
                     $ _series_size = len(quest_series_members(task))
                     $ _series_text = (_("¿Cerrar la serie? Solo se borrará esta tarea.") if _series_size == 1

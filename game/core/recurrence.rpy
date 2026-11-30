@@ -3,6 +3,7 @@ init python:
     # --- Tareas recurrentes ---
 
     # Próxima ocurrencia (año, mes, día) en/tras ref, o None si no aplica
+# snippet:dq_recurrence_next:start
     def next_occurrence(task, ref=None):
         r = task.get("recurrence")
         if not r or r.get("freq", "ninguna") == "ninguna":
@@ -40,6 +41,7 @@ init python:
                     y += 1
             return None
         return None
+# snippet:dq_recurrence_next:end
 
     def is_recurrence_on(task, dkey):
         r = task.get("recurrence")
@@ -72,27 +74,31 @@ init python:
             base += " · " + time_txt
         return base
 
-    def set_recurrence(task_index, freq, days, time_txt):
+    def set_recurrence(task_index, freq, days, time_txt, notify=True):
         if 0 <= task_index < len(store.tasks):
             if freq == "ninguna":
                 store.tasks[task_index]["recurrence"] = None
                 if not valid_date(store.tasks[task_index].get("deadline")):
                     store.tasks[task_index]["reminder"] = False
-                renpy.notify("Repetición eliminada")
+                if notify:
+                    renpy.notify("Repetición eliminada")
             else:
                 store.tasks[task_index]["recurrence"] = {"freq": freq, "days": sorted(days), "time": time_txt}
                 store.tasks[task_index]["time"] = time_txt
                 if not quest_time_parts(time_txt):
                     store.tasks[task_index]["reminder"] = False
-                renpy.notify("Repetición guardada")
+                if notify:
+                    renpy.notify("Repetición guardada")
 
     def clear_recurrence(task_index):
         set_recurrence(task_index, "ninguna", [], "")
 
     # Asegura los campos de recurrencia en partidas guardadas viejas
+# snippet:dq_recurrence_after_load:start
     def _migrate_recurrence():
         for t in store.tasks:
             t.setdefault("recurrence", None)
             t.setdefault("last_completed", None)
 
     config.after_load_callbacks.append(_migrate_recurrence)
+# snippet:dq_recurrence_after_load:end

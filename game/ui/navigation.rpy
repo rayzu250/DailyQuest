@@ -1,8 +1,10 @@
 init python:
     QUEST_PAGES = ("main_todo", "add_task_screen", "task_detail_screen", "rename_task_screen", "lists_screen",
         "calendar_screen", "deadline_pick_screen", "theme_screen", "progress_screen", "move_task_screen",
-        "quest_world_hub", "quest_expedition_scene", "quest_expedition_plan", "quest_convert_tasks")
+        "quest_world_hub", "quest_expedition_scene", "quest_expedition_plan", "quest_convert_tasks",
+        "edit_recurrence_screen")
 
+# snippet:dq_nav_navigate:start
     def quest_navigate(page="view_tasks_screen", **kwargs):
         renpy.run(DisableAllInputValues())
         renpy.hide_screen("quest_text_editor")
@@ -17,6 +19,7 @@ init python:
         if page != "view_tasks_screen":
             renpy.show_screen(page, **kwargs)
         renpy.restart_interaction()
+# snippet:dq_nav_navigate:end
 
     def open_task_form():
         store.new_title = ""
@@ -29,6 +32,7 @@ init python:
         store.new_reminder = False
         quest_navigate("add_task_screen")
 
+# snippet:dq_form_save:start
     def save_task_form():
         if not store.new_title.strip():
             renpy.notify("Escribe el nombre de tu tarea.")
@@ -48,6 +52,7 @@ init python:
         quest_navigate()
         if task["reminder"]:
             renpy.notify(quest_reminder_status())
+# snippet:dq_form_save:end
 
     def open_rename_task_form(index):
         if 0 <= index < len(store.tasks):
@@ -80,6 +85,7 @@ screen quest_header(title):
     textbutton _("Volver") style "todo_button_small" text_style "todo_button_small_text" xpos 30 ypos 140 action Function(quest_navigate)
     textbutton _("Menú") style "todo_button_small" text_style "todo_button_small_text" xalign 1.0 xoffset -30 ypos 140 action Show("navigation_drawer")
 
+# snippet:dq_nav_drawer:start
 screen navigation_drawer():
     modal True
     zorder 150
@@ -102,13 +108,16 @@ screen navigation_drawer():
             textbutton _("Nueva tarea") style "todo_button" action Function(open_task_form)
             textbutton _("Mis listas") style "todo_button" action Function(quest_navigate, "lists_screen")
             textbutton _("Calendario") style "todo_button" action Function(quest_navigate, "calendar_screen")
-            textbutton _("Mi base") style "todo_button" action Function(quest_navigate, "progress_screen")
+            textbutton _("Mis logros") style "todo_button" action Function(quest_navigate, "progress_screen")
             if quest_secondary():
                 textbutton _("Expediciones") style "todo_button" action Function(quest_navigate, "quest_world_hub")
             textbutton _("Cambiar mundo") style "todo_button" action Function(quest_navigate, "theme_screen")
             textbutton _("Opciones") style "todo_button" action Function(open_quest_options)
             textbutton _("Ayuda") style "todo_button" action [Hide("navigation_drawer"), Function(guide_help)]
             textbutton _("Cerrar menú") style "todo_button" action Hide("navigation_drawer")
+# snippet:dq_nav_drawer:end
 
+# snippet:dq_nav_main_todo:start
 screen main_todo():
     on "show" action Function(quest_navigate)
+# snippet:dq_nav_main_todo:end
