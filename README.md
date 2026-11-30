@@ -35,6 +35,15 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.5
+
+- Recurring tasks can change their rule after creation: the task detail
+  screen offers "Cambiar repetición", and the change applies to the next
+  copy while the copies already created keep their own rule.
+- The task form and the recurrence editor share the same screen, so the
+  weekly/monthly/day pickers and the optional time behave the same when
+  creating and when editing.
+
 ## What's new in 1.3
 
 - Task and step names accept up to 120 characters, and steps can be
