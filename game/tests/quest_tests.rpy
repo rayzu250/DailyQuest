@@ -379,7 +379,7 @@ testsuite quest:
         python:
             assert current_theme == "océano"
         click "Menú"
-        click "Mi base"
+        click "Mis logros"
         assert screen "progress_screen"
         screenshot "progress"
         click "Menú"
