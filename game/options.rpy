@@ -24,7 +24,7 @@ define gui.show_name = False
 
 ## Versión del juego.
 
-define config.version = "1.5"
+define config.version = "1.6"
 
 # Los pendientes se corrigen con acciones explícitas, no retrocediendo el diálogo.
 define config.rollback_enabled = False
@@ -195,6 +195,7 @@ init python:
     build.classify('docs/**', None)
     build.classify('android/**', None)
     build.classify('tools/**', None)
+    build.classify('dist/**', None)
 
     ## Para archivar, se clasifican como 'archive'.
 

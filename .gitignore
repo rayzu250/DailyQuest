@@ -35,6 +35,8 @@
 /dist/
 /tools/.audio-deps/
 /tests/*.log
+__pycache__/
+*.pyc
 
 # Configuración y claves locales de firma Android.
 /android.json

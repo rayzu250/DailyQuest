@@ -20,27 +20,50 @@ Los horarios usan la zona horaria del teléfono. Los días mensuales 29–31 se 
 El lanzador estándar no incorpora archivos Java del juego automáticamente. La integración incluye fuentes nativas en `android/native/` y un instalador reproducible de las dos plantillas necesarias:
 
 ```powershell
-python tools/configure_android_reminders.py
+$env:RENPY_SDK = "C:\ruta\al\renpy-8.5.3-sdk"
+python tools/configure_android_reminders.py --sdk $env:RENPY_SDK
+python tools/configure_android_reminders.py --sdk $env:RENPY_SDK --check
 ```
 
+`--sdk` también puede omitirse si `RENPY_SDK` está definida. `--check` no
+escribe nada: devuelve `FALLA` si falta el bloque, si es de otro paquete o si la
+plantilla cambió después de instalar.
+
 El instalador lee el paquete desde el `android.json` local. Guarda los originales junto a las plantillas de RAPT y aplica los cambios solo a ese paquete. Incluye las fuentes desde su ruta absoluta; repetir al mover el proyecto o cambiar de SDK. Si una plantilla se modificó externamente, se detiene para no sobrescribirla.
+
+**Después de actualizar Ren'Py**, las plantillas de RAPT se reemplazan y el APK
+sale sin recordatorios aunque el juego funcione. Vuelve a ejecutar el instalador
+(y `--check`) antes de compilar.
 
 Después se puede compilar desde el lanzador de Ren’Py o con la ruta completa del proyecto:
 
 ```powershell
-& ../../lib/py3-windows-x86_64/python.exe ../../renpy.py ../../launcher android_build (Get-Location).Path --destination "$((Get-Location).Path)/dist"
+python tools/build_android.py --sdk $env:RENPY_SDK
 ```
+
+El script aplica el instalador antes de compilar, verifica el resultado con
+`--check` y cancela si el APK saldría sin recordatorios.
+
+**JDK:** RAPT usa `JAVA_HOME` antes que el `java` del `PATH`. Si `JAVA_HOME`
+apunta a un JDK anterior al 21, la compilación falla con
+`Java version: 1 / Target version: 21`. Basta con fijarlo para ese comando:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+```
+
+`build_android.py` lo detecta antes de compilar y lo explica.
 
 Para restaurar las plantillas originales:
 
 ```powershell
-python tools/configure_android_reminders.py --remove
+python tools/configure_android_reminders.py --sdk $env:RENPY_SDK --remove
 ```
 
 Si Windows informa `WinError 32` al retirar una carpeta temporal del SDK, el siguiente lanzador reintenta esa operación durante un máximo de dos segundos por carpeta. No modifica el SDK ni oculta otros errores:
 
 ```powershell
-& ../../lib/py3-windows-x86_64/python.exe tools/build_android.py
+python tools/build_android.py --sdk $env:RENPY_SDK
 ```
 
 Las claves de firma y `android.json` se mantienen como archivos locales. No se incluyen en este cambio. Las carpetas `android`, `tools` y las pruebas se excluyen de los recursos del juego; Java y el icono se incorporan mediante Gradle.

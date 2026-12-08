@@ -35,6 +35,12 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.6
+
+- Android reminders ship inside the APK again. The 1.5 build left the native
+  extension out, so no scheduled task could ring; this release recompiles it and
+  the build now refuses to package an APK without the reminder classes.
+
 ## What's new in 1.5
 
 - Recurring tasks can change their rule after creation: the task detail
