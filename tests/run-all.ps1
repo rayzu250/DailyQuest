@@ -46,6 +46,7 @@ $chain = @(
     @{ t = 'options_guide'; s = 70 },
     @{ t = 'reminders'; s = 70 },
     @{ t = 'recurrence_edit'; s = 80 },
+    @{ t = 'list_end_date'; s = 60 },
     @{ t = 'rename_task'; s = 60 },
     @{ t = 'startup'; s = 60 }
 )

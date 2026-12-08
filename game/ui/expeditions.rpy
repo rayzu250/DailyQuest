@@ -167,9 +167,10 @@ screen quest_world_hub(tab="missions"):
                                 action [Function(quest_navigate), Show("task_detail_screen", i=task_index)]
                                 vbox:
                                     spacing 12
-                                    add quest_expedition_image(mission) xysize (210, 220) fit "contain" xalign 0.5
+                                    add quest_expedition_image(mission) xysize (200, 190) fit "contain" xalign 0.5
                                     text mission["title"] size 32 color "#FFFFFF" xmaximum 412 layout "subtitle" substitute False
                                     text quest_expedition_state(mission) size 27 color "#D5EEE4"
+                                    text mission.get("list", task_lists[0]) size 26 color "#B9F6CA" xmaximum 412 layout "subtitle"
                         else:
                             null width 460 height 470
                 hbox:

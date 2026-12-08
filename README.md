@@ -35,6 +35,14 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.7
+
+- The calendar marks today with an amber ring even when the day is selected
+  or already has tasks, so "today" never disappears under a highlight.
+- The lists screen shows the furthest deadline of each list ("Fecha fin"),
+  ignoring completed tasks and using the same source as the next deadline.
+- Mission cards in the world hub show which list the task belongs to.
+
 ## What's new in 1.6
 
 - Android reminders ship inside the APK again. The 1.5 build left the native

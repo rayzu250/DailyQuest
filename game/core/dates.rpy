@@ -69,6 +69,17 @@ init python:
         ds = _task_deadlines(task)
         return min(ds) if ds else None
 
+    # Fecha límite más lejana entre las tareas pendientes de una lista.
+    # Usa la misma fuente que next_deadline para que "próxima" y "fin" no
+    # se contradigan, e ignora las tareas completadas.
+    def list_end_date(name):
+        ds = []
+        for task in store.tasks:
+            if task.get("done") or task.get("list", store.task_lists[0]) != name:
+                continue
+            ds.extend(_task_deadlines(task))
+        return max(ds) if ds else None
+
     # Cuenta las entradas visibles de un día: la misma lista que abre el
     # calendario. Así el globo "·N" nunca contradice lo que se muestra.
     def count_deadlines_on(dkey):

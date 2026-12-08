@@ -49,18 +49,20 @@ screen deadline_pick_screen(i, j=None):
                     $ in_month = d.month == cm
                     $ is_today = dkey == today_tuple()
                     $ has_dl = count_deadlines_on(dkey) > 0
-                    $ d_bg = "#4CAF5088" if has_dl else ("#FFFFFF33" if in_month else "#FFFFFF11")
-                    $ d_tcolor = "#FFD54F" if is_today else ("#FFFFFF55" if not in_month else "#FFFFFF")
                     $ d_action = Function(set_subtask_deadline, i, j, dkey) if j is not None else Function(set_deadline, i, dkey)
 
-                    textbutton str(d.day):
-                        action [d_action, Hide("deadline_pick_screen")]
-                        background get_theme_button("selected" if is_today or has_dl else "idle")
-                        style "cal_day"
-                        text_style "cal_day_text"
-                        text_color ("#212121" if in_month else "#526C76")
-                        xsize 120
-                        ysize 100
+                    frame:
+                        background (Solid("#FFD54F") if is_today else None)
+                        padding (3, 3)
+                        textbutton str(d.day):
+                            action [d_action, Hide("deadline_pick_screen")]
+                            background get_theme_button("selected" if has_dl else "idle")
+                            style "cal_day"
+                            text_style "cal_day_text"
+                            text_color ("#212121" if in_month else "#526C76")
+                            text_bold is_today
+                            xsize (114 if is_today else 120)
+                            ysize (94 if is_today else 100)
 
     $ clear_dl_action = [Function(set_subtask_deadline, i, j, None) if j is not None else Function(set_deadline, i, None), Hide("deadline_pick_screen")]
 
@@ -125,17 +127,21 @@ screen calendar_screen():
                     $ is_sel = dkey == sel
                     $ n_dl = len(calendar_entries(dkey))
                     $ dlabel = ("%d" % d.day) + (("  ·%d" % n_dl) if n_dl else "")
-                    $ d_bg = "#E8F5E9" if is_sel else ("#4CAF5088" if n_dl else ("#FFD54F44" if is_today else ("#FFFFFF33" if in_month else "#FFFFFF11")))
-                    $ d_tcolor = "#1B5E20" if is_sel else ("#FFD54F" if is_today else ("#FFFFFF55" if not in_month else "#FFFFFF"))
 
-                    textbutton dlabel:
-                        action SetVariable("cal_selected", dkey)
-                        background get_theme_button("selected" if is_sel else "idle")
-                        style "cal_day"
-                        text_style "cal_day_text"
-                        text_color ("#212121" if in_month else "#526C76")
-                        xsize 120
-                        ysize 100
+                    # El anillo ámbar marca "hoy" aunque el día esté seleccionado
+                    # o tenga tareas: la selección conserva su propio relleno.
+                    frame:
+                        background (Solid("#FFD54F") if is_today else None)
+                        padding (3, 3)
+                        textbutton dlabel:
+                            action SetVariable("cal_selected", dkey)
+                            background get_theme_button("selected" if is_sel else "idle")
+                            style "cal_day"
+                            text_style "cal_day_text"
+                            text_color ("#212121" if in_month else "#526C76")
+                            text_bold is_today
+                            xsize (114 if is_today else 120)
+                            ysize (94 if is_today else 100)
 
     $ sel_tasks = calendar_entries(sel)
     # El total repetido aquí permite comparar de un vistazo con el globo del día.
