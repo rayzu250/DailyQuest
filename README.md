@@ -35,6 +35,14 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.8
+
+- The profile options are labelled "Perfil de uso" (usage profile) instead of
+  "Etapa escolar", which is what they actually control.
+- Expedition access follows the profile's features instead of a hardcoded
+  stage name, so a future profile can enable missions without touching the
+  gating logic. Behavior is unchanged for primaria and secundaria.
+
 ## What's new in 1.7
 
 - The calendar marks today with an amber ring even when the day is selected

@@ -44,7 +44,7 @@ init -2 python:
         return QUEST_SCHOOL_PROFILES.get(persistent.school_stage, QUEST_SCHOOL_PROFILES["primaria"])
 
     def quest_secondary():
-        return persistent.school_stage == "secundaria"
+        return "expeditions" in quest_profile()["features"]
 
     def quest_stage_themes(stage=None):
         stage = stage or persistent.school_stage

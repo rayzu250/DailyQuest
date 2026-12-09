@@ -26,7 +26,7 @@ screen quest_options_content(back_action):
             bar id "quest_sound_volume" value Preference("sound volume") style "quest_volume_bar"
             textbutton _("Silenciar todo") style "quest_option_button" action Preference("all mute", "toggle")
             null height 12
-            text "Etapa escolar" style "quest_option_heading"
+            text "Perfil de uso" style "quest_option_heading"
             for stage, profile in QUEST_SCHOOL_PROFILES.items():
                 textbutton (profile["label"] + " · " + profile["ages"]):
                     style "quest_option_button"
