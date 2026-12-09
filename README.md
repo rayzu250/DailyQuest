@@ -37,6 +37,13 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.11
+
+- The startup notice looks for its own art under `images/avisos/`. The old
+  folder name belonged to the private theme and never existed here.
+- Closing a repeating chain now says "Serie terminada: N tareas cerradas"
+  instead of "eliminadas": closing a series is not losing work.
+
 ## What's new in 1.10
 
 - The startup notice no longer points at a missing image: it falls back to the

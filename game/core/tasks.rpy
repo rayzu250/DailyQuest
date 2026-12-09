@@ -207,7 +207,7 @@ init python:
         members = quest_series_members(store.tasks[index])
         gone = set(member.get("id") for member in members)
         store.tasks = [task for task in store.tasks if task.get("id") not in gone]
-        renpy.notify("Serie cerrada: %d tareas eliminadas" % len(members))
+        renpy.notify("Serie terminada: %d tareas cerradas" % len(members))
         guide_event("Las tareas repetidas también pueden terminar.")
         return True
 

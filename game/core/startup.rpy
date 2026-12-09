@@ -1,6 +1,7 @@
 # Avisos de inicio (Fase 5): una pantalla amable cuando quedan tareas para
-# hoy y otra distinta (Comandante regañando) cuando hay tareas de días
-# anteriores sin completar. Una sola vez al día y nunca en el onboarding.
+# hoy y otra cuando hay tareas de días anteriores sin completar. Las dos
+# animan sin reprochar: el aviso no debe generar ansiedad.
+# Una sola vez al día y nunca en el onboarding.
 default persistent.quest_startup_notice = None
 
 init -1 python:

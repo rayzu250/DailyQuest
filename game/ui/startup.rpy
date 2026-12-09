@@ -1,5 +1,5 @@
-# Pantallas de aviso de la Fase 5. Imagen dedicada si el usuario la coloca
-# en images/comandante/; en su defecto, la mascota del tema activo.
+# Pantallas de aviso de la Fase 5. Imagen propia si el usuario la coloca
+# en images/avisos/; en su defecto, la mascota del tema activo.
 
 init python:
     def quest_startup_picture(custom, pose):
@@ -30,7 +30,7 @@ screen quest_startup_overdue(count=0):
         vbox:
             spacing 26
             xalign 0.5
-            add quest_startup_picture("images/comandante/tareas_atrasadas.png", "pose_serious"):
+            add quest_startup_picture("images/avisos/tareas_atrasadas.png", "pose_serious"):
                 xysize (420, 420)
                 fit "contain"
                 xalign 0.5
@@ -60,7 +60,7 @@ screen quest_startup_due_today(count=0):
         vbox:
             spacing 26
             xalign 0.5
-            add quest_startup_picture("images/comandante/tareas_hoy.png", "pose_greeting"):
+            add quest_startup_picture("images/avisos/tareas_hoy.png", "pose_greeting"):
                 xysize (420, 420)
                 fit "contain"
                 xalign 0.5
