@@ -1,15 +1,24 @@
 # Pantallas de aviso de la Fase 5. Imagen dedicada si el usuario la coloca
-# en images/comandante/; en su defecto se usan poses del tema Comandante.
+# en images/comandante/; en su defecto, la mascota del tema activo.
 
 init python:
     def quest_startup_picture(custom, pose):
-        # Imagen dedicada si existe; si no, una pose del tema Comandante.
+        # Imagen dedicada si existe; si no, la mascota del tema activo.
         if renpy.loadable(custom):
             return custom
-        fallback = "images/themes/comandante/%s.png" % pose
-        if renpy.loadable(fallback):
-            return fallback
-        return "images/themes/comandante/guide.png"
+        return guide_image(pose)
+
+    def quest_startup_count_text(count):
+        # Singular y plural escritos a mano: el juego se lee en voz alta.
+        # Sin reproche: solo el dato, porque el aviso no debe dar ansiedad.
+        if count == 1:
+            return _("Tienes 1 tarea de días anteriores.")
+        return _("Tienes %d tareas de días anteriores.") % count
+
+    def quest_startup_today_text(count):
+        if count == 1:
+            return _("Hoy tienes 1 tarea por completar.")
+        return _("Hoy tienes %d tareas por completar.") % count
 
 screen quest_startup_overdue(count=0):
     modal True
@@ -25,13 +34,13 @@ screen quest_startup_overdue(count=0):
                 xysize (420, 420)
                 fit "contain"
                 xalign 0.5
-            text (_("Dejaste %d tareas sin terminar.") % count):
+            text quest_startup_count_text(count):
                 style "todo_text"
                 size 42
                 color "#FFFFFF"
                 substitute False
                 textalign 0.5
-            text _("Comandante no está contento. Hoy las retomamos, sin excusas."):
+            text (_("%s quiere que logres tus tareas. Hoy damos el primer paso.") % quest_guide_name()):
                 size 30
                 color "#D5EEE4"
                 textalign 0.5
@@ -55,7 +64,7 @@ screen quest_startup_due_today(count=0):
                 xysize (420, 420)
                 fit "contain"
                 xalign 0.5
-            text (_("Hoy tienes %d tareas por completar.") % count):
+            text quest_startup_today_text(count):
                 style "todo_text"
                 size 42
                 color "#FFFFFF"

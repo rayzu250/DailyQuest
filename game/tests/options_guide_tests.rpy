@@ -116,10 +116,12 @@ testsuite options_guide:
             assert persistent.quest_reward_sound
             quest_setting("quest_motion", "reduced")
             guide_help()
+        pause 0.2
         screenshot "guide-reduced"
         python:
             quest_setting("quest_motion", "off")
             guide_help()
+        pause 0.2
         screenshot "guide-off"
         python:
             quest_setting("quest_motion", "normal")

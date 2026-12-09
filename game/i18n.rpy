@@ -175,14 +175,20 @@ translate english strings:
     old "Ahora no"
     new "Not now"
 
-    old "Dejaste %d tareas sin terminar."
-    new "You left %d tasks unfinished."
+    old "Tienes %d tareas de días anteriores."
+    new "You have %d tasks from earlier days."
 
-    old "Comandante no está contento. Hoy las retomamos, sin excusas."
-    new "The Commander is not pleased. We pick them up today, no excuses."
+    old "Tienes 1 tarea de días anteriores."
+    new "You have 1 task from an earlier day."
+
+    old "%s quiere que logres tus tareas. Hoy damos el primer paso."
+    new "%s wants you to finish your tasks. Today we take the first step."
 
     old "Hoy tienes %d tareas por completar."
     new "You have %d tasks to finish today."
+
+    old "Hoy tienes 1 tarea por completar."
+    new "You have 1 task to finish today."
 
     old "Un paso pequeño es suficiente para empezar."
     new "One small step is enough to begin."

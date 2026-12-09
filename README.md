@@ -37,6 +37,16 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.10
+
+- The startup notice no longer points at a missing image: it falls back to the
+  active theme's guide, so the screen renders clean on every theme.
+- The overdue notice names the guide of the theme instead of a private
+  character, so no personal-theme copy reaches the public build.
+- Singular forms: "1 tarea" instead of "1 tareas" in both startup notices.
+- The reminders status names the failure type ("sin puente nativo", "sin permiso")
+  instead of a generic "check the installation".
+
 ## What's new in 1.9
 
 - The mission picker only offers worlds that belong to the active profile, so

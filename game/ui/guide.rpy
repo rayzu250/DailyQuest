@@ -33,11 +33,11 @@ init python:
         done = sum(1 for task in store.tasks if task.get("done"))
         guide_event("Has completado %d de %d tareas. Cada paso cuenta." % (done, len(store.tasks)), "guia_cheering")
 
-    def guide_image():
+    def guide_image(pose=None):
         art = QUEST_THEME_ART[quest_theme_key()]
         if art["guide"]:
             return "images/themes/%s/%s" % (art["folder"], art["guide"])
-        path = "images/guias/%s.png" % store.guide_pose
+        path = "images/guias/%s.png" % (pose or store.guide_pose)
         if not renpy.loadable(path):
             path = "images/guias/red.png"
         # Encuadrar el personaje en pantalla sin modificar los PNG originales.
