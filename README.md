@@ -17,7 +17,9 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
 - `General` is the published branch. Anything that must reach the public
   download is committed here and pushed with `git push origin General`.
 - `Rayzu` is a personal branch that only lives on the local machine:
-  no remote, and never pushed by hand.
+  no remote, and never pushed by hand. Its private work (the Commander theme,
+  the `rayzu` profile, the video briefs) stays there on purpose: never port it
+  to `General`, not even as an "improvement".
 - A `pre-push` hook only allows `refs/heads/General`, so a stray
   `git push --all` aborts instead of leaking private work. Install it on a
   new clone with `Copy-Item tools\pre-push .git\hooks\pre-push`
