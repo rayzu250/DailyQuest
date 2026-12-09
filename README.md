@@ -37,6 +37,12 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.12
+
+- Reminder failures now name the exact bridge step that failed (native bridge,
+  aviso theme, sync or reschedule) next to the cause, in Options and in the log.
+- The no-bridge status line also names the cause instead of a generic message.
+
 ## What's new in 1.11
 
 - The startup notice looks for its own art under `images/avisos/`. The old
