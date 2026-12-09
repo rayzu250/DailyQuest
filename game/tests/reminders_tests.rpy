@@ -93,3 +93,14 @@ testsuite reminders:
             assert tasks[0]["reminder"] and tasks[0]["time"] == "08:00"
             assert quest_reminder_payload()[0]["start"] == "2030-01-02"
             assert persistent.quest_document["tasks"][0]["time"] == "08:00"
+
+    testcase failure_reason:
+        python:
+            # C-min: si el puente nativo falla, la pantalla dice el tipo de
+            # falla en vez del genérico "revisa la instalación".
+            assert quest_reminder_reason(AttributeError("sin jnius")) == "sin puente nativo"
+            assert quest_reminder_reason(PermissionError("no")) == "sin permiso"
+            assert quest_reminder_reason(ValueError("otro")) == "ValueError"
+            text = quest_reminder_error_text(AttributeError("sin jnius"))
+            assert "sin puente nativo" in text, text
+            assert "instalación" in text, text

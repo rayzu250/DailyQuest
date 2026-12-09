@@ -41,6 +41,22 @@ init -1 python:
         return (autoclass("com.dailyquest.reminders.Reminders"),
             autoclass("org.renpy.android.PythonSDLActivity").mActivity)
 
+    def quest_reminder_reason(error):
+        # C-min: la pantalla dice de qué tipo es la falla; el detalle completo
+        # sigue yendo al log, que es donde se puede leer con calma.
+        name = error.__class__.__name__
+        if name == "AttributeError":
+            return "sin puente nativo"
+        if "Permission" in name:
+            return "sin permiso"
+        if "Java" in name:
+            return "error de Android"
+        return name
+
+    def quest_reminder_error_text(error):
+        return ("No se pudieron programar los avisos (%s). "
+            "Revisa la instalación de Android.") % quest_reminder_reason(error)
+
     def quest_sync_reminders(force=False):
         if not renpy.android:
             return
@@ -53,7 +69,7 @@ init -1 python:
                 bridge.reschedule(activity)
             store.reminder_error = ""
         except Exception as error:
-            store.reminder_error = "No se pudieron programar los avisos. Revisa la instalación de Android."
+            store.reminder_error = quest_reminder_error_text(error)
             renpy.log("DailyQuest reminders: %s" % error)
 
     def quest_reminder_status():
