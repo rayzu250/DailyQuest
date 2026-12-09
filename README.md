@@ -134,6 +134,10 @@ su compilación requiere preparar las plantillas del SDK como indica ese documen
 - `.rpy` organization: `define`/`init` blocks first, then labels, then screens/styles.
 - Declare each character once with `define`.
 - Functional comments inside the code: Spanish. In-game dialogue and copy: Spanish.
+- Screen language: wrap any expression that contains a comma in parentheses, or move it
+  into a function. `text D.get("a", "b") size 28` does not fail lint, but the comma
+  ends the statement's property parsing, the screen never draws, and a test hangs
+  until its timeout. `text quest_guide_name()` is the safe form.
 
 ## Audio
 
