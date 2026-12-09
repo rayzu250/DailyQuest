@@ -2,7 +2,14 @@ testsuite reminders:
     before testcase:
         python:
             assert "runtime-saves" in config.savedir.replace("\\", "/")
+            # Sin esto, el perfil que deje otra suite activa cambia el tema y
+            # adjunta expediciones: las tareas nacen sin iniciar y no cierran.
+            persistent.school_stage = "primaria"
         run Jump("main_menu_todo")
+        # Un toast del testcase anterior puede seguir fundiéndose sobre la
+        # captura siguiente: se oculta y se espera a que termine el fundido.
+        run Hide("notify")
+        pause 0.6
         python:
             store.tasks = []
             store.task_lists = ["General"]
@@ -77,7 +84,7 @@ testsuite reminders:
         python:
             assert reminder_form_error and not tasks[0]["reminder"]
             assert renpy.get_screen("notify").zorder > renpy.get_screen("task_reminder_screen").zorder
-        pause 0.4
+        pause 1.0
         screenshot "reminder-visible-validation"
         run Hide("notify")
         click "Fecha del aviso"
@@ -104,3 +111,14 @@ testsuite reminders:
             text = quest_reminder_error_text(AttributeError("sin jnius"))
             assert "sin puente nativo" in text, text
             assert "instalación" in text, text
+            # Opcion C: cada paso del puente tiene su etiqueta en pantalla.
+            assert quest_reminder_step_label("puente") == "puente nativo"
+            assert quest_reminder_step_label("tema") == "tema del aviso"
+            assert quest_reminder_step_label("sincronizar") == "sincronización"
+            assert quest_reminder_step_label("reprogramar") == "reprogramación"
+            step_text = quest_reminder_error_text(PermissionError("no"), "sincronizar")
+            assert "sincronización" in step_text and "sin permiso" in step_text, step_text
+            # En escritorio el sync es un no-op: no toca el error visible.
+            before = store.reminder_error
+            quest_sync_reminders()
+            assert store.reminder_error == before

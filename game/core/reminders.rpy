@@ -2,6 +2,7 @@
 default new_has_time = False
 default new_reminder = False
 default reminder_error = ""
+default reminder_step = ""
 default reminder_form_error = ""
 
 init -1 python:
@@ -53,24 +54,45 @@ init -1 python:
             return "error de Android"
         return name
 
-    def quest_reminder_error_text(error):
-        return ("No se pudieron programar los avisos (%s). "
-            "Revisa la instalación de Android.") % quest_reminder_reason(error)
+    # Opcion C: el paso que fallo se nombra junto a la causa. Cada llamada al
+    # puente guarda su paso antes de ejecutarlo; si algo truena, la pantalla
+    # de Opciones muestra paso y causa sin abrir el log.
+    QUEST_REMINDER_STEP_LABELS = {
+        "puente": "puente nativo",
+        "tema": "tema del aviso",
+        "sincronizar": "sincronización",
+        "reprogramar": "reprogramación",
+    }
+
+    def quest_reminder_step_label(step):
+        return QUEST_REMINDER_STEP_LABELS.get(step, step or "puente nativo")
+
+    def quest_reminder_error_text(error, step="puente"):
+        return ("No se pudieron programar los avisos (%s · %s). "
+            "Revisa la instalación de Android.") % (
+                quest_reminder_step_label(step), quest_reminder_reason(error))
 
     def quest_sync_reminders(force=False):
         if not renpy.android:
             return
+        step = "puente"
         try:
             bridge, activity = quest_native_reminders()
+            step = "tema"
             bridge.setTheme(activity, QUEST_THEME_ART[quest_theme_key()]["folder"])
-            bridge.sync(activity, _quest_json.dumps(quest_reminder_payload(), ensure_ascii=False))
+            payload = _quest_json.dumps(quest_reminder_payload(), ensure_ascii=False)
+            step = "sincronizar"
+            bridge.sync(activity, payload)
             if force:
                 # Al abrir tras "Forzar detención", Android ya canceló las alarmas.
+                step = "reprogramar"
                 bridge.reschedule(activity)
             store.reminder_error = ""
+            store.reminder_step = ""
         except Exception as error:
-            store.reminder_error = quest_reminder_error_text(error)
-            renpy.log("DailyQuest reminders: %s" % error)
+            store.reminder_step = step
+            store.reminder_error = quest_reminder_error_text(error, step)
+            renpy.log("DailyQuest reminders [%s]: %s" % (step, error))
 
     def quest_reminder_status():
         if not renpy.android:
@@ -84,8 +106,8 @@ init -1 python:
             if not bridge.exact(activity):
                 return "Avisos aproximados: Android puede retrasarlos."
             return "Avisos puntuales permitidos por Android."
-        except Exception:
-            return "Esta instalación no incluye los avisos de Android."
+        except Exception as error:
+            return "Esta instalación no incluye los avisos de Android (%s)." % quest_reminder_reason(error)
 
     def quest_reminder_permission():
         if not renpy.android:
