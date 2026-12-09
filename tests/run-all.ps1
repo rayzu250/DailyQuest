@@ -6,7 +6,9 @@
 #
 # Fases:
 #   A) arranque musical: exige un savedir virgen y dos procesos encadenados.
-#   B) cadena de suites; quest deja el documento que hereda quest_restore.
+#   B) cadena de suites con savedir virgen por suite (ninguna hereda el estado de
+#      la anterior); la unica excepcion es quest_restore, que prueba el documento
+#      que deja quest.
 #   C) ocean_theme aislado.
 param(
     [string]$ProjectDir = (Split-Path (Split-Path $PSCommandPath)),
@@ -56,6 +58,7 @@ $chain = @(
     @{ t = 'startup'; s = 60 }
 )
 foreach ($item in $chain) {
+    if ($item.t -ne 'quest_restore') { Reset-Savedir }
     Invoke-Suite $item.t $item.s
 }
 
