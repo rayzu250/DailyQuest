@@ -1,18 +1,23 @@
-# Ejecuta todas las suites en una copia aislada y resume el estado de cada una.
-# Uso: powershell -ExecutionPolicy Bypass -File tests\run-all.ps1 [-ProjectDir <copia>] [-SdkDir <renpy-sdk>]
+# Ejecuta todas las suites y resume el estado de cada una.
+# Uso: powershell -ExecutionPolicy Bypass -File tests\run-all.ps1 [-ProjectDir <ruta>] [-SdkDir <renpy-sdk>]
+# Por defecto prueba el proyecto actual con un savedir aislado; pasa -ProjectDir
+# para correr sobre una copia. Los baselines de imagen se regeneran siempre
+# (--overwrite-screenshots), así que un cambio visual no reporta un falso fallo.
 #
 # Fases:
 #   A) arranque musical: exige un savedir virgen y dos procesos encadenados.
 #   B) cadena de suites; quest deja el documento que hereda quest_restore.
 #   C) ocean_theme aislado.
 param(
-    [string]$ProjectDir = (Join-Path (Split-Path $PSCommandPath) 'runtime-project\fase1'),
+    [string]$ProjectDir = (Split-Path (Split-Path $PSCommandPath)),
     [string]$SdkDir = $env:RENPY_SDK
 )
 if ($SdkDir) { $env:RENPY_SDK = $SdkDir }
 
+$ProjectDir = (Resolve-Path $ProjectDir).Path
 $runner = Join-Path (Split-Path $PSCommandPath) 'run-one.ps1'
 $saves = Join-Path $ProjectDir 'tests\runtime-saves'
+"Proyecto: $ProjectDir"
 
 function Reset-Savedir {
     Remove-Item -Recurse -Force $saves -ErrorAction SilentlyContinue

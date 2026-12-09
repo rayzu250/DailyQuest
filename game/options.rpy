@@ -24,7 +24,7 @@ define gui.show_name = False
 
 ## Versión del juego.
 
-define config.version = "1.8"
+define config.version = "1.9"
 
 # Los pendientes se corrigen con acciones explícitas, no retrocediendo el diálogo.
 define config.rollback_enabled = False

@@ -27,7 +27,7 @@ screen quest_expedition_controls(index, task):
                             text expedition["goal"] size 30 color "#FFFFFF" xmaximum 700 substitute False
                 if expedition["state"] == "planned" and not task["done"]:
                     text "Elige el mundo de esta misión:" size 28 color "#D5EEE4"
-                    for world_key in QUEST_EXPEDITIONS:
+                    for world_key in quest_stage_themes():
                         textbutton quest_theme_label(world_key) style "todo_button_small" text_size 28 selected world == world_key action Function(quest_assign_expedition, index, world_key)
                     hbox:
                         spacing 14

@@ -76,7 +76,7 @@ screen quest_guide():
                 vbox:
                     xsize 590
                     spacing 4
-                    text "Guía" size 28 bold True color "#FFD54F"
+                    text quest_guide_name() size 28 bold True color "#FFD54F"
                     text guide_message size 30 color "#FFFFFF" layout "subtitle" substitute False
                 vbox:
                     spacing 8

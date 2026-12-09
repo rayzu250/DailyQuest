@@ -108,9 +108,15 @@ init -2 python:
             task["expedition"] = quest_new_expedition(world)
             expedition = task["expedition"]
         if world in QUEST_EXPEDITIONS:
+            if world != expedition["world"]:
+                # Un cambio de mundo inicia su selección propia; no hereda otra pose.
+                expedition["crew"] = 0
             expedition["world"] = world
-        if crew in (0, 1, 2):
+        crew_count = len(QUEST_EXPEDITIONS.get(expedition["world"], {}).get("crew", ()))
+        if crew in range(crew_count):
             expedition["crew"] = crew
+        elif expedition.get("crew", 0) not in range(crew_count):
+            expedition["crew"] = 0
         save_quest_data()
 
     def quest_tasks_without_expedition():

@@ -35,6 +35,15 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
   then add an `old`/`new` pair to `game/i18n.rpy`. The language switch
   lives in Options; the choice persists across restarts.
 
+## What's new in 1.9
+
+- The mission picker only offers worlds that belong to the active profile, so
+  a task cannot be sent to a world from another stage.
+- The guide's name comes from the theme and falls back to "Guía", which lets
+  a themed world rename the mascot without touching the screen.
+- Choosing a crew member validates the index against the world's own crew list;
+  a world with a different number of crew never keeps an invalid selection.
+
 ## What's new in 1.8
 
 - The profile options are labelled "Perfil de uso" (usage profile) instead of
@@ -84,6 +93,14 @@ Repository: <https://github.com/rayzu250/DailyQuest> — exactly one public bran
 - Force recompile: task `Ren'Py: Force Recompile`.
 - Clear persistent data: task `Ren'Py: Delete Persistent`.
 - Run `Ren'Py: Lint` before committing; fix all errors and relevant warnings.
+- All suites: `powershell -ExecutionPolicy Bypass -File tests\run-all.ps1 -SdkDir <sdk>`.
+  It tests the current project with an isolated save directory and always
+  regenerates the screenshot baselines, so a visual change does not look like a
+  failure. Pass `-ProjectDir` to test a copy instead.
+- Android release: `python tools/configure_android_reminders.py --sdk <sdk> --check`,
+  then `python tools/build_android.py --sdk <sdk>` with `JAVA_HOME` on a JDK 21.
+  The build cancels if the reminder extension is missing.
+- Upload: `butler push dist\<apk> rayzu250/daily-quest:android --userversion <version>`.
 
 ## Structure
 

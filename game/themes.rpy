@@ -47,6 +47,11 @@ init -2 python:
     def quest_theme_label(name):
         return QUEST_THEME_ART[name].get("label", name.capitalize())
 
+    def quest_guide_name(name=None):
+        # Un mundo ilustrado puede renombrar a la mascota; el resto usa «Guía».
+        key = name if name in QUEST_THEME_ART else quest_theme_key()
+        return QUEST_THEME_ART[key].get("guide_name", "Guía")
+
     def quest_reward_image(reward_token, world=None):
         # El campo histórico «fruit» conserva la recompensa sin duplicarla ni migrarla.
         key = world if world in QUEST_THEME_ART else quest_theme_key()
